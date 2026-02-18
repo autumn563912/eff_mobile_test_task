@@ -1,0 +1,18 @@
+services:
+  backend:
+    container_name: python-backend
+    build: backend/
+    networks:
+      - app-network
+  nginx:
+    container_name: nginx-proxy
+    build: nginx/
+    ports: 
+      - ${HOST_PORT}:80
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:

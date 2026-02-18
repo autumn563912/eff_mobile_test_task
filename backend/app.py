@@ -8,7 +8,7 @@ class MyHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write("Hello from Effective Mobile!".encode("utf-8"))
  
-hostName = "0.0.0.0"
+hostName = "backend"
 serverPort = 8080
  
 webServer = HTTPServer((hostName, serverPort), MyHandler)
@@ -19,7 +19,6 @@ print(f"Сервер запущен: http://{hostName}:{serverPort}")
 try:
     webServer.serve_forever()
 except KeyboardInterrupt:
-        # остановка по Ctrl+C
     print("Работа сервера прервана")
              
     webServer.server_close()
